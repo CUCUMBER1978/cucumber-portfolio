@@ -32,6 +32,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .band-inner { width: min(var(--content), calc(100% - 64px)); margin: 0 auto; }
 .hero-band, .about-band, .contact-band, .projects-band, .status-band { border-bottom: 1px solid var(--hairline); }
+.starfield-band { position: relative; isolation: isolate; overflow: hidden; }
+.starfield-band > :not(.starfield) { position: relative; z-index: 1; }
+.starfield { position: absolute; inset: -35%; z-index: 0; pointer-events: none; opacity: .42; background-image: radial-gradient(circle, rgba(255,255,255,.78) 0 1px, transparent 1.35px), radial-gradient(circle, rgba(240,240,250,.48) 0 .8px, transparent 1.2px), radial-gradient(circle, rgba(255,255,255,.3) 0 .7px, transparent 1.1px); background-size: 173px 173px, 241px 241px, 337px 337px; background-position: 19px 31px, 83px 127px, 151px 59px; animation: star-drift 42s linear infinite; }
+.starfield::after { content: ""; position: absolute; inset: 0; opacity: .42; background-image: radial-gradient(circle, rgba(255,255,255,.55) 0 .7px, transparent 1.2px), radial-gradient(circle, rgba(240,240,250,.32) 0 .8px, transparent 1.3px); background-size: 197px 197px, 293px 293px; background-position: 61px 89px, 137px 17px; animation: star-drift-reverse 58s linear infinite; }
+@keyframes star-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.03); } }
+@keyframes star-drift-reverse { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-3%, 2%, 0); } }
 .hero-band { min-height: 100svh; background: var(--black); }
 .hero-inner { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 150px 0 58px; position: relative; }
 .eyebrow { margin: 0 0 24px; color: var(--muted); font: 400 12px/2 var(--display); letter-spacing: .96px; text-transform: uppercase; }
@@ -140,5 +146,6 @@ h3 { font-size: clamp(42px, 5vw, 72px); line-height: .98; letter-spacing: 1.2px;
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .starfield, .starfield::after { animation: none; }
   .reveal { transition: none; }
 }
