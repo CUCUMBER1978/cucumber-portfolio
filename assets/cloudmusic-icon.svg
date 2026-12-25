@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">听歌手记图标</title>
+  <desc id="desc">黄色底色上的云朵和音乐符号</desc>
+  <rect x="18" y="18" width="476" height="476" rx="122" fill="#F4E68D"/>
+  <path d="M152 338H365C408.078 338 443 303.078 443 260C443 218.605 410.747 184.739 369.988 182.168C355.574 132.122 309.596 96 255.182 96C192.814 96 141.443 143.9 135.939 204.828C103.808 211.933 80 240.34 80 274.318C80 309.51 108.638 338 152 338Z" fill="#FFF7D8" stroke="#17221D" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M286 205V336" stroke="#17221D" stroke-width="16" stroke-linecap="round"/>
+  <path d="M286 208C319 194 345 198 368 214V261C345 245 319 242 286 256" fill="#D18B36" stroke="#17221D" stroke-width="12" stroke-linejoin="round"/>
+  <ellipse cx="258" cy="349" rx="32" ry="25" fill="#D4F553" stroke="#17221D" stroke-width="12"/>
+  <path d="M346 355V410" stroke="#17221D" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="326" cy="421" rx="27" ry="21" fill="#D4F553" stroke="#17221D" stroke-width="11"/>
+  <path d="M110 389C132 372 154 365 179 368" stroke="#8CA41D" stroke-width="10" stroke-linecap="round"/>
+</svg>
