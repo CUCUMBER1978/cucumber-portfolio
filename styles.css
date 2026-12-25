@@ -61,10 +61,10 @@ h3 { font-size: clamp(42px, 5vw, 72px); line-height: 1.08; letter-spacing: 1.2px
 .section-intro h2 { grid-column: 1; }
 .section-intro > p:last-child { grid-column: 2; max-width: 340px; margin: 0; color: var(--cool-white); line-height: 1.7; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
-.project-band { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 28px 28px 34px; border: 1px solid rgba(255,255,255,.09); border-radius: 8px; background: rgba(13,17,23,.38); box-shadow: 0 22px 70px rgba(0,0,0,.24); backdrop-filter: blur(7px); transition: border-color .3s ease, background .3s ease, transform .3s ease; }
+.project-band { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 28px 28px 34px; border: 1px solid rgba(255,255,255,.06); border-radius: 8px; background: rgba(13,17,23,.24); box-shadow: 0 14px 45px rgba(0,0,0,.16); backdrop-filter: blur(4px); transition: border-color .3s ease, background .3s ease, transform .3s ease; }
 .project-band:nth-child(2) { margin-top: 112px; }
-.project-band:hover { border-color: rgba(255,255,255,.18); background: rgba(13,17,23,.5); transform: translateY(-3px); }
-.project-visual { position: relative; min-height: 278px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(255,255,255,.11); border-bottom: 1px solid rgba(255,255,255,.11); background: rgba(13,17,23,.5); overflow: hidden; }
+.project-band:hover { border-color: rgba(255,255,255,.12); background: rgba(13,17,23,.32); transform: translateY(-2px); }
+.project-visual { position: relative; min-height: 278px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(13,17,23,.35); overflow: hidden; }
 .project-visual::after { content: ""; position: absolute; inset: 24px 0; border-left: 1px solid #25252a; border-right: 1px solid #25252a; pointer-events: none; }
 .project-visual img { position: relative; z-index: 1; width: min(30%, 150px); filter: invert(1) grayscale(1); }
 .project-visual-light { background: rgba(240,240,250,.9); border-color: rgba(240,240,250,.9); backdrop-filter: blur(5px); }
