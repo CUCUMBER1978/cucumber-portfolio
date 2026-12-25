@@ -32,6 +32,8 @@ const typingNodes = document.querySelectorAll('[data-typing-text]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let typingDelay = 220;
 
+let activeTypingNode = null;
+
 typingNodes.forEach((node) => {
   const text = node.dataset.typingText || '';
   const speed = node.classList.contains('typing-copy') ? 38 : 115;
@@ -48,8 +50,13 @@ typingNodes.forEach((node) => {
     if (cursor <= text.length) window.setTimeout(typeNextCharacter, speed);
   };
 
-  window.setTimeout(typeNextCharacter, typingDelay);
-  typingDelay += text.length * speed + 260;
+  window.setTimeout(() => {
+    activeTypingNode?.classList.remove('is-typing');
+    activeTypingNode = node;
+    node.classList.add('is-typing');
+    typeNextCharacter();
+  }, typingDelay);
+  typingDelay += text.length * speed + 90;
 });
 
 const updateBackToTop = () => {
