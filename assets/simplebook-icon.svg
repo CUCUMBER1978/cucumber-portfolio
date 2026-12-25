@@ -1,16 +1,10 @@
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">SimpleBook 记账图标</title>
-  <desc id="desc">紫色底色上的账本和记账符号</desc>
-  <rect x="18" y="18" width="476" height="476" rx="122" fill="#D6C9FF"/>
-  <path d="M116 104C116 82.9086 133.091 66 154.182 66H358C379.091 66 396 82.9086 396 104V408C396 429.091 379.091 446 358 446H154.182C133.091 446 116 429.091 116 408V104Z" fill="#F7F5FF" stroke="#17221D" stroke-width="16"/>
-  <path d="M116 125H396" stroke="#17221D" stroke-width="16"/>
-  <circle cx="153" cy="96" r="10" fill="#9AB527"/>
-  <circle cx="181" cy="96" r="10" fill="#F4E68D" stroke="#17221D" stroke-width="4"/>
-  <path d="M163 188H349" stroke="#A592EF" stroke-width="18" stroke-linecap="round"/>
-  <path d="M163 234H298" stroke="#C4B8F8" stroke-width="14" stroke-linecap="round"/>
-  <path d="M163 307H259" stroke="#17221D" stroke-width="13" stroke-linecap="round"/>
-  <path d="M163 350H303" stroke="#17221D" stroke-width="13" stroke-linecap="round"/>
-  <circle cx="341" cy="337" r="53" fill="#D4F553" stroke="#17221D" stroke-width="12"/>
-  <path d="M341 310V364M314 337H368" stroke="#17221D" stroke-width="12" stroke-linecap="round"/>
-  <path d="M384 394C399 381 417 376 437 380" stroke="#8CA41D" stroke-width="10" stroke-linecap="round"/>
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">SimpleBook 记账软件图标</title>
+  <desc id="desc">线性账本与加号标记</desc>
+  <rect x="145" y="58" width="222" height="396" rx="36" stroke="#000" stroke-width="12"/>
+  <path d="M145 132H367" stroke="#000" stroke-width="12"/>
+  <circle cx="181" cy="96" r="8" fill="#000"/>
+  <path d="M190 214H328M190 260H294M190 332H274M190 374H306" stroke="#000" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="330" cy="332" r="46" fill="none" stroke="#000" stroke-width="11"/>
+  <path d="M330 307V357M305 332H355" stroke="#000" stroke-width="11" stroke-linecap="round"/>
 </svg>
