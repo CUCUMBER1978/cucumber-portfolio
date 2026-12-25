@@ -9,59 +9,27 @@ menuToggle?.addEventListener('click', () => {
 
 document.querySelectorAll('.nav a').forEach((link) => {
   link.addEventListener('click', () => {
-    nav.classList.remove('open');
+    nav?.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
   });
 });
 
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-// Advance the ticker using its measured group width. This keeps the desktop
-// loop seamless instead of depending on a CSS animation reset.
-const tickerTrack = document.querySelector('.ticker-track');
-const tickerGroup = tickerTrack?.querySelector('.ticker-group');
-
-if (tickerTrack && tickerGroup) {
-  let groupWidth = 0;
-  let traveled = 0;
-  let previousTime = performance.now();
-
-  const measureTicker = () => {
-    const nextWidth = tickerGroup.getBoundingClientRect().width;
-    if (!nextWidth) return;
-    if (groupWidth) traveled = (traveled / groupWidth) * nextWidth;
-    groupWidth = nextWidth;
-    tickerTrack.style.transform = `translate3d(${traveled - groupWidth}px, 0, 0)`;
-  };
-
-  const tickerFrame = (time) => {
-    const elapsed = Math.min(time - previousTime, 50);
-    previousTime = time;
-    if (groupWidth) {
-      const duration = window.matchMedia('(max-width: 800px)').matches ? 11 : 14;
-      traveled = (traveled + (groupWidth * elapsed) / (duration * 1000)) % groupWidth;
-      tickerTrack.style.transform = `translate3d(${traveled - groupWidth}px, 0, 0)`;
-    }
-    window.requestAnimationFrame(tickerFrame);
-  };
-
-  measureTicker();
-  new ResizeObserver(measureTicker).observe(tickerGroup);
-  window.requestAnimationFrame(tickerFrame);
-}
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
 const updateBackToTop = () => {
-  backToTop?.classList.toggle('visible', window.scrollY > 420);
+  backToTop?.classList.toggle('visible', window.scrollY > 480);
 };
 
 window.addEventListener('scroll', updateBackToTop, { passive: true });
