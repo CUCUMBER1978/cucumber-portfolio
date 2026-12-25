@@ -62,8 +62,9 @@ h3 { font-size: clamp(42px, 5vw, 72px); line-height: 1.08; letter-spacing: 1.2px
 .section-intro .eyebrow { grid-column: 1 / -1; }
 .section-intro h2 { grid-column: 1; }
 .section-intro > p:last-child { grid-column: 2; max-width: 340px; margin: 0; color: var(--cool-white); line-height: 1.7; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
 .project-band { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 28px 28px 34px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(10,10,10,.56); box-shadow: 0 26px 90px rgba(0,0,0,.38); backdrop-filter: blur(10px); transition: border-color .3s ease, background .3s ease, transform .3s ease; }
+.project-band:nth-child(2) { margin-top: 112px; }
 .project-band:hover { border-color: rgba(255,255,255,.34); background: rgba(10,10,10,.66); transform: translateY(-3px); }
 .project-visual { position: relative; min-height: 278px; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); background: rgba(10,10,10,.72); overflow: hidden; }
 .project-visual::after { content: ""; position: absolute; inset: 24px 0; border-left: 1px solid #25252a; border-right: 1px solid #25252a; pointer-events: none; }
@@ -119,7 +120,7 @@ h3 { font-size: clamp(42px, 5vw, 72px); line-height: 1.08; letter-spacing: 1.2px
   .section-intro .eyebrow, .section-intro h2, .section-intro > p:last-child { grid-column: 1; }
   .section-intro > p:last-child { margin: 0; }
   .project-grid { grid-template-columns: 1fr; gap: 24px; }
-  .project-band { gap: 0; margin-bottom: 0; padding: 24px 20px 34px; border-radius: 6px; }
+  .project-band { gap: 0; margin: 0; padding: 24px 20px 34px; border-radius: 6px; }
   .project-visual { min-height: 360px; }
   .split-inner { grid-template-columns: 1fr; gap: 52px; }
   .about-mark { width: min(100%, 360px); }
