@@ -113,6 +113,12 @@
 .music-note-card strong { display: block; margin-top: 35px; font-size: 38px; line-height: .86; letter-spacing: -.1em; }
 .music-note-card i { position: absolute; right: 22px; bottom: 55px; font-size: 46px; font-style: normal; color: #d18b36; }
 .music-note-card small { position: absolute; bottom: 21px; left: 24px; font: 10px var(--mono); color: #8c7b39; }
+.project-grid-single { grid-template-columns: minmax(0, 760px); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.project-action { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 100px; padding: 10px 14px; color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 700; }
+.project-action span { font-size: 16px; }
+.project-action-primary { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+@media (max-width: 800px) { .project-grid-single { grid-template-columns: 1fr; } }
 .back-to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(23, 34, 29, .2); border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 20px var(--display); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease; }
 .back-to-top:hover { background: #e2ff79; }
 .back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
