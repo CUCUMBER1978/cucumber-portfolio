@@ -1,4 +1,4 @@
-<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" role="img" aria-labelledby="title desc">
   <title id="title">SimpleBook 记账软件图标</title>
   <desc id="desc">线性账本与加号标记</desc>
   <rect x="145" y="58" width="222" height="396" rx="36" stroke="#000" stroke-width="12"/>
@@ -8,3 +8,4 @@
   <circle cx="330" cy="332" r="46" fill="none" stroke="#000" stroke-width="11"/>
   <path d="M330 307V357M305 332H355" stroke="#000" stroke-width="11" stroke-linecap="round"/>
 </svg>
+
