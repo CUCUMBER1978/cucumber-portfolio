@@ -35,6 +35,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-band { border-bottom: 0; }
 .starfield-band { position: relative; isolation: isolate; overflow: hidden; }
 .starfield-band > :not(.starfield) { position: relative; z-index: 1; }
+.portfolio-flow { background: var(--black); }
+.portfolio-flow .hero-band, .portfolio-flow .projects-band { background: transparent; border-bottom: 0; }
 .starfield { position: absolute; inset: -35%; z-index: 0; pointer-events: none; opacity: .48; background-image: url("assets/starfield-nasa.jpg"); background-size: cover; background-position: center 48%; background-repeat: no-repeat; filter: grayscale(.7) saturate(.42) brightness(.74) contrast(1.2); mix-blend-mode: screen; animation: star-image-drift 80s ease-in-out infinite alternate; }
 .starfield::after { content: ""; position: absolute; inset: 0; opacity: .42; background-image: radial-gradient(circle, rgba(255,255,255,.55) 0 .7px, transparent 1.2px), radial-gradient(circle, rgba(240,240,250,.32) 0 .8px, transparent 1.3px); background-size: 197px 197px, 293px 293px; background-position: 61px 89px, 137px 17px; animation: star-drift-reverse 58s linear infinite; }
 @keyframes star-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.03); } }
