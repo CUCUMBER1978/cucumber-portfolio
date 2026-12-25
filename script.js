@@ -1,5 +1,6 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
+const backToTop = document.querySelector('.back-to-top');
 
 menuToggle?.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('open');
@@ -24,3 +25,14 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const updateBackToTop = () => {
+  backToTop?.classList.toggle('visible', window.scrollY > 420);
+};
+
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+updateBackToTop();
+
+backToTop?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});

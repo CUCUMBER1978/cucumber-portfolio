@@ -66,3 +66,53 @@
   .ticker-track { animation: none; }
   .reveal { transition: none; }
 }
+
+/* Additional project artwork */
+.visual-lilac { background: #d6c9ff; }
+.visual-yellow { background: #f4e68d; }
+.ledger-ui {
+  position: absolute;
+  left: 12%;
+  top: 13%;
+  width: 76%;
+  height: 74%;
+  padding: 23px 20px;
+  background: #f7f5ff;
+  border-radius: 10px;
+  box-shadow: 9px 12px 0 rgba(61, 45, 102, .15);
+  transform: rotate(-5deg);
+  color: #4a3c71;
+}
+.ledger-head { display: flex; justify-content: space-between; align-items: center; font: 11px var(--mono); color: #756b90; }
+.ledger-head b { font-size: 18px; font-weight: 400; }
+.ledger-ui > strong { display: block; margin-top: 18px; font-size: 29px; letter-spacing: -.07em; }
+.ledger-bars { height: 51px; margin-top: 19px; display: flex; gap: 8px; align-items: end; }
+.ledger-bars i { flex: 1; background: #a592ef; border-radius: 4px 4px 0 0; }
+.ledger-bars i:nth-child(1) { height: 42%; }
+.ledger-bars i:nth-child(2) { height: 66%; }
+.ledger-bars i:nth-child(3) { height: 51%; }
+.ledger-bars i:nth-child(4) { height: 84%; }
+.ledger-bars i:nth-child(5) { height: 73%; }
+.ledger-list { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; font: 10px var(--mono); color: #71658c; }
+.ledger-list span { display: flex; align-items: center; gap: 6px; }
+.ledger-list span b { width: 7px; height: 7px; border-radius: 50%; background: #b49df2; }
+.ledger-list em { font-style: normal; }
+.music-note-card {
+  position: absolute;
+  left: 13%;
+  top: 12%;
+  width: 74%;
+  height: 76%;
+  padding: 24px;
+  background: #fff6d4;
+  border: 1px solid rgba(23, 34, 29, .16);
+  box-shadow: 9px 12px 0 rgba(23, 34, 29, .12);
+  transform: rotate(5deg);
+}
+.music-kicker { font: 10px var(--mono); letter-spacing: .1em; color: #8c7b39; }
+.music-note-card strong { display: block; margin-top: 35px; font-size: 38px; line-height: .86; letter-spacing: -.1em; }
+.music-note-card i { position: absolute; right: 22px; bottom: 55px; font-size: 46px; font-style: normal; color: #d18b36; }
+.music-note-card small { position: absolute; bottom: 21px; left: 24px; font: 10px var(--mono); color: #8c7b39; }
+.back-to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(23, 34, 29, .2); border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 20px var(--display); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease; }
+.back-to-top:hover { background: #e2ff79; }
+.back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
