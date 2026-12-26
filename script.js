@@ -2,9 +2,22 @@ const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('#site-nav');
 const mobileNavBackdrop = document.querySelector('.mobile-nav-backdrop');
 const backToTop = document.querySelector('.back-to-top');
+let menuCloseTimer = 0;
 
 const setMenuOpen = (isOpen) => {
-  siteNav?.classList.toggle('is-open', isOpen);
+  window.clearTimeout(menuCloseTimer);
+
+  if (isOpen) {
+    siteNav?.classList.remove('is-closing');
+    siteNav?.classList.add('is-open');
+  } else {
+    siteNav?.classList.remove('is-open');
+    siteNav?.classList.add('is-closing');
+    menuCloseTimer = window.setTimeout(() => {
+      siteNav?.classList.remove('is-closing');
+    }, 520);
+  }
+
   mobileNavBackdrop?.classList.toggle('is-visible', isOpen);
   mobileNavBackdrop?.setAttribute('aria-hidden', String(!isOpen));
   menuToggle?.setAttribute('aria-expanded', String(isOpen));
