@@ -68,14 +68,14 @@ h3 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.06; letter-spacing: .6p
 .case-second { margin-top: 112px; }
 .case-visual { position: relative; min-height: 318px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line-soft); }
 .case-dark { background: #090d12; }
-.case-light { background: #e9eef5; }
+.case-light { background: #000; }
 .case-visual img { width: min(29%, 138px); filter: invert(1) grayscale(1); }
-.case-light img { filter: none; }
+.case-light img { filter: invert(1) grayscale(1); }
 .case-number, .case-type, .case-corner { position: absolute; color: var(--muted); font: 400 11px/1 var(--display); letter-spacing: .9px; text-transform: uppercase; }
 .case-number { top: 18px; left: 18px; }
 .case-type { left: 18px; bottom: 18px; }
 .case-corner { right: 18px; top: 18px; }
-.case-light .case-number, .case-light .case-type, .case-light .case-corner { color: var(--muted-light); }
+.case-light .case-number, .case-light .case-type, .case-light .case-corner { color: var(--muted); }
 .case-content { padding: 28px 8px 12px; }
 .case-content .eyebrow { margin-bottom: 14px; }
 .case-content > p:not(.eyebrow) { max-width: 430px; margin: 20px 0 24px; color: var(--cool-white); line-height: 1.8; }
