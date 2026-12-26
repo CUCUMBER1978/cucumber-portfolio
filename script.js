@@ -31,6 +31,7 @@ const panelKeyframes = (isOpen) => {
 
 const playPanelAnimation = (isOpen) => {
   menuPanelAnimation?.cancel();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!siteNav?.animate) return;
   menuPanelAnimation = siteNav.animate(panelKeyframes(isOpen), {
     duration: 480,
