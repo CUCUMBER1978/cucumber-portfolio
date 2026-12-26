@@ -3,6 +3,41 @@ const siteNav = document.querySelector('#site-nav');
 const mobileNavBackdrop = document.querySelector('.mobile-nav-backdrop');
 const backToTop = document.querySelector('.back-to-top');
 let menuCloseTimer = 0;
+let menuPanelAnimation = null;
+
+const panelKeyframes = (isOpen) => {
+  const closed = {
+    opacity: 0,
+    transform: 'translateY(-20px)',
+    maxHeight: '0px',
+    paddingTop: '0px',
+    paddingBottom: '0px',
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+    boxShadow: '0 22px 40px rgba(0,0,0,0)'
+  };
+  const opened = {
+    opacity: 1,
+    transform: 'translateY(0)',
+    maxHeight: '260px',
+    paddingTop: '18px',
+    paddingBottom: '22px',
+    borderTopColor: 'rgba(255,255,255,.07)',
+    borderBottomColor: 'rgba(255,255,255,.07)',
+    boxShadow: '0 22px 40px rgba(0,0,0,.28)'
+  };
+  return isOpen ? [closed, opened] : [opened, closed];
+};
+
+const playPanelAnimation = (isOpen) => {
+  menuPanelAnimation?.cancel();
+  if (!siteNav?.animate) return;
+  menuPanelAnimation = siteNav.animate(panelKeyframes(isOpen), {
+    duration: 480,
+    easing: 'cubic-bezier(.2,.8,.2,1)',
+    fill: 'both'
+  });
+};
 
 const setMenuOpen = (isOpen) => {
   window.clearTimeout(menuCloseTimer);
@@ -15,9 +50,11 @@ const setMenuOpen = (isOpen) => {
     siteNav?.classList.add('is-closing');
     menuCloseTimer = window.setTimeout(() => {
       siteNav?.classList.remove('is-closing');
+      menuPanelAnimation?.cancel();
     }, 520);
   }
 
+  playPanelAnimation(isOpen);
   mobileNavBackdrop?.classList.toggle('is-visible', isOpen);
   mobileNavBackdrop?.setAttribute('aria-hidden', String(!isOpen));
   menuToggle?.setAttribute('aria-expanded', String(isOpen));
@@ -107,3 +144,4 @@ updateBackToTop();
 backToTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
