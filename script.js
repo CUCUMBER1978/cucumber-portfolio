@@ -1,17 +1,42 @@
 const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
+const siteNav = document.querySelector('#site-nav');
+const mobileNavBackdrop = document.querySelector('.mobile-nav-backdrop');
 const backToTop = document.querySelector('.back-to-top');
 
+const setMenuOpen = (isOpen) => {
+  siteNav?.classList.toggle('is-open', isOpen);
+  mobileNavBackdrop?.classList.toggle('is-visible', isOpen);
+  mobileNavBackdrop?.setAttribute('aria-hidden', String(!isOpen));
+  menuToggle?.setAttribute('aria-expanded', String(isOpen));
+  menuToggle?.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
+  document.body.classList.toggle('menu-is-open', isOpen);
+};
+
 menuToggle?.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
 });
 
-document.querySelectorAll('.nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    nav?.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-  });
+mobileNavBackdrop?.addEventListener('pointerup', () => {
+  setMenuOpen(false);
+});
+
+siteNav?.addEventListener('click', (event) => {
+  const target = event.target;
+  if (target instanceof Element && target.closest('a')) setMenuOpen(false);
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (menuToggle?.getAttribute('aria-expanded') !== 'true') return;
+  const target = event.target;
+  if (!(target instanceof Node)) return;
+  if (!siteNav?.contains(target) && !menuToggle?.contains(target)) setMenuOpen(false);
+}, true);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle?.focus();
+  }
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
