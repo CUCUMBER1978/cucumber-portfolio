@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Cucumber 的个人项目档案，记录真实的产品、代码与实验。" />
     <title>Cucumber — 个人项目档案</title>
-    <link rel="stylesheet" href="styles.css?v=personal-v6" />
+    <link rel="stylesheet" href="styles.css?v=personal-v10" />
   </head>
   <body>
     <button class="back-to-top" type="button" aria-label="回到顶部">↑</button>
 
     <header class="site-header">
       <a class="brand" href="#top" aria-label="回到首页">CUCUMBER<span>/</span>个人项目档案</a>
-      <nav class="nav" aria-label="主导航">
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="#projects">项目</a>
         <a href="#about">关于我</a>
         <a href="#contact">联系</a>
       </nav>
+      <button class="mobile-nav-backdrop" type="button" aria-label="关闭菜单" aria-hidden="true" tabindex="-1"></button>
       <a class="header-action" href="#projects">查看项目 <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
     </header>
 
     <main id="top">
@@ -112,7 +113,7 @@
       <span>个人项目档案 / V1</span>
       <a href="#top">回到顶部 ↑</a>
     </footer>
-    <script src="script.js?v=personal-v3"></script>
+    <script src="script.js?v=personal-v7"></script>
   </body>
 </html>
 
