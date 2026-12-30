@@ -131,7 +131,7 @@ em { color: var(--sage); font: italic 20px Georgia, serif; letter-spacing: .01em
 .projects h2 { margin-bottom: 32px }
 article {
   display: grid;
-  grid-template-columns: 27% 1fr auto;
+  grid-template-columns: minmax(258px, 27%) 1fr auto;
   align-items: center;
   gap: 4%;
   padding: 40px 0;
@@ -141,9 +141,34 @@ article {
 .app img { border-radius: 14px }
 article + article img { background: #f1ede7; padding: 5px }
 h3 { font-size: 26px }
-small { color: var(--body); letter-spacing: .04em }
+small { color: var(--body); letter-spacing: .02em }
 article p { text-wrap: balance }
-article .actions { gap: 24px }
+article .actions { gap: 24px; min-width: 216px }
+.actions button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.actions button:hover { color: var(--sage) }
+#install-guide {
+  width: min(88%, 420px);
+  padding: 28px 28px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 16px;
+}
+#install-guide::backdrop { background: #14251e52 }
+#install-guide p { margin: 12px 0; text-wrap: pretty }
+#install-guide button { min-width: 44px; color: var(--sage); font-weight: bold }
+@supports not selector(:popover-open) {
+  #install-guide, .actions button { display: none }
+}
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -176,8 +201,8 @@ footer { padding-block: 26px; font-size: 13px; color: var(--body) }
   a:hover .down { translate: 0 2px }
 }
 @media (max-width: 1100px) {
-  article { grid-template-columns: minmax(226px,30%) 1fr auto; gap: 3%; padding: 24px 0 }
-  article .actions { flex-direction: column; align-items: start; gap: 0 }
+  article { grid-template-columns: minmax(258px,30%) 1fr auto; gap: 3%; padding: 24px 0 }
+  article .actions { flex-direction: column; align-items: start; gap: 0; min-width: 108px }
 }
 @media (max-width: 1000px) {
   .wrap { width: 89% }

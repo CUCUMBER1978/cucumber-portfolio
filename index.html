@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Cucumber 的个人项目档案，记录我独立开发的产品、代码与实验。" />
     <title>Cucumber — 个人项目档案</title>
-    <link rel="stylesheet" href="styles.css?v=mutsumi-1" />
+    <link rel="stylesheet" href="styles.css?v=mutsumi-2" />
     <script src="script.js?v=mutsumi-1" defer></script>
   </head>
   <body id="top">
@@ -54,23 +54,30 @@
           <article>
             <div class="app">
               <img src="assets/simplebook-small.webp" width="60" height="60" alt=""/>
-              <div><h3>简记账</h3><small>Android · Kotlin · OCR</small></div>
+              <div><h3>简记账</h3><small>Android · APK（调试签名）</small></div>
             </div>
             <p>本地记账工具，支持无障碍读屏和离线中文 OCR。识别截图后自动记账，金额不确定时会提示你核对。</p>
             <div class="actions">
-              <a class="link" href="https://github.com/CUCUMBER1978/SimpleBook-Android" target="_blank" rel="noreferrer">查看 GitHub <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a href="https://github.com/CUCUMBER1978/SimpleBook-Android/archive/refs/heads/main.zip" target="_blank" rel="noreferrer">下载源码 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" href="https://github.com/CUCUMBER1978/SimpleBook-Android/releases/download/v2.8.7/SimpleBook-Android-v2.8.7-debug.apk" aria-label="下载软件，简记账 v2.8.7，Android 调试签名 APK" download>下载软件 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a href="https://github.com/CUCUMBER1978/SimpleBook-Android" target="_blank" rel="noreferrer">查看 GitHub <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </article>
           <article>
             <div class="app">
               <img src="assets/cloudmusic-icon.svg" width="60" height="60" alt=""/>
-              <div><h3>听歌手记</h3><small>Windows · C#</small></div>
+              <div><h3>听歌手记</h3><small>Windows x64 · MSI</small></div>
             </div>
             <p>为网易云音乐设计的桌面听歌统计工具。记录播放次数和听歌时长，生成每日歌曲排行，方便回顾听歌趋势。</p>
             <div class="actions">
-              <a class="link" href="https://github.com/CUCUMBER1978/cloudmusic-desk" target="_blank" rel="noreferrer">查看 GitHub <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a href="https://github.com/CUCUMBER1978/cloudmusic-desk/archive/refs/heads/main.zip" target="_blank" rel="noreferrer">下载源码 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" href="downloads/CloudMusicDesk-1.1.0-x64.msi" aria-label="下载软件，听歌手记 v1.1.0，Windows x64 MSI 安装包" download>下载软件 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button type="button" popovertarget="install-guide">安装说明</button>
+              <div id="install-guide" popover aria-labelledby="guide-title" role="dialog">
+                <strong id="guide-title">听歌手记 v1.1.0</strong>
+                <p>适用于 64 位 Windows 10 或 11，需要 .NET Framework 4.8 或更高版本。</p>
+                <p>双击下载的 MSI 文件，按向导安装，再从开始菜单打开「听歌手记」。安装仅对当前用户生效。</p>
+                <p>此安装包未签名，Windows 可能会提示发布者未知。</p>
+                <button type="button" popovertarget="install-guide" popovertargetaction="hide">关闭</button>
+              </div>
             </div>
           </article>
         </div>
