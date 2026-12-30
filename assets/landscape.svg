@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" fill="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#a4dfb1"/>
+      <stop offset="1" stop-color="#e0f1c9"/>
+    </linearGradient>
+    <linearGradient id="far" x2=".12" y2="1">
+      <stop stop-color="#93cfc4"/>
+      <stop offset=".74" stop-color="#eef8f4"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#f7fbf7"/>
+      <stop offset="1" stop-color="#e3f4e8"/>
+    </linearGradient>
+    <linearGradient id="contour">
+      <stop stop-color="#6bc3b2"/>
+      <stop offset=".62" stop-color="#238c81"/>
+      <stop offset="1" stop-color="#58b493"/>
+    </linearGradient>
+    <linearGradient id="near" x2=".96" y2="-.18">
+      <stop stop-color="#e4f6ed"/>
+      <stop offset=".6" stop-color="#87d3b5"/>
+      <stop offset="1" stop-color="#138e81"/>
+    </linearGradient>
+    <path id="bird" d="M0 2Q10-1 17 6Q23-2 36-3Q24 0 17 10Q10 4 0 2"/>
+    <path id="ridge" d="M-10 512C108 477 179 444 281 388C396 325 435 279 548 313C680 352 706 321 795 271C899 213 928 162 1010 173"/>
+  </defs>
+  <circle cx="673" cy="183" r="90" fill="url(#sun)"/>
+  <g fill="#236a5d">
+    <use href="#bird" transform="translate(427 148) rotate(-9) scale(.9)"/>
+    <use href="#bird" transform="translate(471 125) rotate(6) scale(.58)"/>
+    <use href="#bird" transform="translate(507 146) rotate(10) scale(.42)"/>
+  </g>
+  <path fill="url(#far)" d="M-10 476C135 395 194 411 320 334S440 196 513 219C554 232 567 250 609 242C721 220 785 104 868 114S938 156 1010 109V545H-10Z"/>
+  <path fill="url(#mist)" d="M-10 512C108 477 179 444 281 388C396 325 435 279 548 313C680 352 706 321 795 271C899 213 928 162 1010 173V545H-10Z"/>
+  <g stroke="url(#contour)" stroke-width="1.35">
+    <use href="#ridge"/>
+    <use href="#ridge" y="10"/>
+    <use href="#ridge" y="20"/>
+    <use href="#ridge" y="30"/>
+    <use href="#ridge" y="40"/>
+    <use href="#ridge" y="50"/>
+    <use href="#ridge" y="60"/>
+    <use href="#ridge" y="70"/>
+    <use href="#ridge" y="80"/>
+    <use href="#ridge" y="90"/>
+    <use href="#ridge" y="100"/>
+    <use href="#ridge" y="110"/>
+    <use href="#ridge" y="120"/>
+    <use href="#ridge" y="130"/>
+    <use href="#ridge" y="140"/>
+  </g>
+  <path fill="url(#near)" d="M-10 555C164 532 287 412 409 399C528 386 587 459 712 416C811 382 896 294 1010 307V550H-10Z"/>
+</svg>

@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Cucumber 的个人项目档案，记录我独立开发的产品、代码与实验。" />
-    <title>Cucumber — 个人项目档案</title>
-    <link rel="stylesheet" href="styles.css?v=mutsumi-2" />
-    <script src="script.js?v=mutsumi-1" defer></script>
+    <meta name="description" content="Cucumber 的个人作品集。了解并下载我独立开发的简记账和听歌手记。" />
+    <meta name="theme-color" content="#f8fbf8" />
+    <title>Cucumber · 独立开发者</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=ridgeline-1" />
+    <script src="script.js?v=ridgeline-1" defer></script>
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -16,7 +18,7 @@
     </svg>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#top"><span aria-hidden="true"></span>Cucumber</a>
+        <a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt=""/>Cucumber</a>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="打开菜单"></button>
         <nav id="menu" aria-label="主导航">
           <a href="#home" aria-current="location">首页</a>
@@ -32,19 +34,12 @@
     <div class="backdrop"></div>
     <main>
       <section class="hero" id="home" aria-labelledby="title">
-        <figure>
-          <img src="assets/mutsumi.webp" width="1536" height="1024" alt="若叶睦在晨光中回眸" fetchpriority="high"
-               srcset="assets/mutsumi-small.webp 768w, assets/mutsumi.webp 1536w"
-               sizes="(max-width: 760px) 105vw, (max-width: 1100px) 720px, 64vw" />
-          <figcaption>若葉 睦 <i></i> Mutsumi Wakaba</figcaption>
-        </figure>
+        <img class="landscape" src="assets/landscape.svg" width="1000" height="540" alt="" />
         <div class="wrap intro">
-          <p class="label">Personal Portfolio</p>
-          <h1 id="title">把想法，<br/><span>做成现实。</span></h1>
-          <p class="lead">你好，我是 <strong>Cucumber</strong>。<br/>这里记录我独立开发的产品与实验。</p>
+          <h1 id="title">你好，我是 <span lang="en">Cucumber.</span></h1>
+          <p class="lead">独立开发者，喜欢做实用的小工具。</p>
           <div class="actions">
             <a class="primary" href="#projects">查看项目 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="link" href="#about">关于我 <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </section>
@@ -56,7 +51,7 @@
               <img src="assets/simplebook-small.webp" width="60" height="60" alt=""/>
               <div><h3>简记账</h3><small>Android · APK（调试签名）</small></div>
             </div>
-            <p>本地记账工具，支持无障碍读屏和离线中文 OCR。识别截图后自动记账，金额不确定时会提示你核对。</p>
+            <p>离线识别消费截图，自动记账，金额不确定时提醒核对。数据保存在本机，支持无障碍读屏。</p>
             <div class="actions">
               <a class="link" href="https://github.com/CUCUMBER1978/SimpleBook-Android/releases/download/v2.8.7/SimpleBook-Android-v2.8.7-debug.apk" aria-label="下载软件，简记账 v2.8.7，Android 调试签名 APK" download>下载软件 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
               <a href="https://github.com/CUCUMBER1978/SimpleBook-Android" target="_blank" rel="noreferrer">查看 GitHub <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -67,7 +62,7 @@
               <img src="assets/cloudmusic-icon.svg" width="60" height="60" alt=""/>
               <div><h3>听歌手记</h3><small>Windows x64 · MSI</small></div>
             </div>
-            <p>为网易云音乐设计的桌面听歌统计工具。记录播放次数和听歌时长，生成每日歌曲排行，方便回顾听歌趋势。</p>
+            <p>在桌面上查看网易云音乐的播放次数、听歌时长和每日歌曲排行，回顾最近一周的听歌趋势。</p>
             <div class="actions">
               <a class="link" href="downloads/CloudMusicDesk-1.1.0-x64.msi" aria-label="下载软件，听歌手记 v1.1.0，Windows x64 MSI 安装包" download>下载软件 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
               <button type="button" popovertarget="install-guide">安装说明</button>
@@ -83,12 +78,10 @@
         </div>
       </section>
       <section class="wrap about" id="about" aria-labelledby="bio">
-        <img src="assets/mutsumi-guitar.webp" width="1536" height="1024" loading="lazy" alt="若叶睦在窗边练习电吉他" />
+        <h2 id="bio">关于我 <em lang="en">About Me</em></h2>
         <div>
-          <h2 id="bio">关于我 <em lang="en">About Me</em></h2>
-          <p>我是 Cucumber，喜欢把产品设计、视觉和代码结合起来，做一些日常用得上的小工具。</p>
-          <p>比如，怎样从一张截图里记下一笔开销？怎么知道自己最近最常听哪首歌？我习惯先把问题想清楚，做出能用的第一版，再一点点改进。</p>
-          <a class="link" href="mailto:hello@cucumber.studio">联系我 <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>记一笔开销，能不能只用一张截图？这周听得最多的是哪首歌？我做的两个小工具，都源于这样的日常疑问。</p>
+          <p>从画界面到写代码，我喜欢亲手做出第一版，再一边用，一边改。</p>
         </div>
       </section>
       <section id="contact" aria-labelledby="mail">

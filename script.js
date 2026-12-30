@@ -33,12 +33,17 @@ mobile.addEventListener('change', () => setOpen(false));
 function updatePosition() {
   const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const cutoff = header.offsetHeight + innerHeight * .2;
-  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= cutoff);
-  // The final sections can share a viewport on tall screens.
-  if (atEnd) current = location.hash === '#about' ? 2 : 3;
+  const tops = sections.map(section => section.getBoundingClientRect().top);
+  let current = tops.findLastIndex(top => top <= cutoff);
+  // In a tall viewport several destinations can share the same scroll limit.
+  if (atEnd) {
+    const target = links.findIndex(link => link.hash === location.hash);
+    if (target >= 0 && tops[target] >= header.offsetHeight - 2) current = target;
+    else current = scrollY > 0 ? sections.length - 1 : 0;
+  }
   links.forEach((link, index) => {
-    if (index === current) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (index === current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    else if (index !== current) link.removeAttribute('aria-current');
   });
   back.hidden = scrollY < 480 || atEnd;
 }

@@ -1,18 +1,28 @@
 @font-face {
   font-family: "Portfolio Serif";
-  src: url("assets/serif.ttf") format("truetype");
+  src: url("assets/headings.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
-  --paper: #fcfbf7;
-  --ink: #252e32;
-  --sage: #506b60;
-  --body: #535c59;
-  --line: #dadcd4;
+  --paper: #f8fbf8;
+  --ink: #122f2d;
+  --teal: #006d62;
+  --body: #455d58;
+  --line: #d4e3dc;
   --serif: "Portfolio Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --display: Newsreader, Georgia, serif;
   --header: 80px;
-  --space: clamp(56px, 5vw, 88px);
+  --space: clamp(52px, 4.8vw, 80px);
+  --name-column: max(258px, 27%);
+  --column-gap: 4%;
 }
 * { box-sizing: border-box }
 html { scroll-padding-top: var(--header); scroll-behavior: smooth }
@@ -22,10 +32,10 @@ body {
   color: var(--ink);
   font: 16px/1.8 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-::selection { background: #d4e3d7; color: var(--ink) }
-:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px }
-.wrap { width: min(84%, 1200px); margin-inline: auto }
-h1,h2,h3,p,figure { margin: 0 }
+::selection { background: #b6edda; color: var(--ink) }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px }
+.wrap { width: min(82%, 1160px); margin-inline: auto }
+h1,h2,h3,p { margin: 0 }
 h1,h2,h3 { font: 600 1em/1.35 var(--serif) }
 p { color: var(--body); text-wrap: pretty }
 a {
@@ -51,99 +61,82 @@ header {
   background: var(--paper);
   border-bottom: 1px solid #323d351a;
 }
-.bar, nav, .actions, .app, footer, #contact .wrap { display: flex; align-items: center }
-.bar, footer, #contact .wrap { justify-content: space-between }
-.bar { min-height: calc(var(--header) - 1px); position: relative }
-.brand { font: bold 26px Georgia, serif; letter-spacing: -.04em }
-.brand span {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: url(assets/mutsumi-avatar.webp) 42% 30% / 225% auto;
-}
-nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(26px, 3.3vw, 54px) }
-nav a, .github, .actions, .link { font-size: 14px; font-weight: 500 }
-nav a { position: relative; white-space: nowrap; justify-content: center }
-nav a[aria-current] { color: var(--sage); font-weight: bold }
+.bar, nav, .actions, .app, footer { display: flex; align-items: center }
+.bar, footer { justify-content: space-between }
+.bar { min-height: calc(var(--header) - 1px) }
+.brand { font: 600 23px/1 Arial, sans-serif; letter-spacing: -.045em; gap: 10px }
+nav { margin-left: auto; gap: clamp(28px, 3.3vw, 52px) }
+nav a, .github, .actions { font-size: 15px; font-weight: 500 }
+nav a { position: relative; justify-content: center }
+nav a[aria-current] { color: var(--teal) }
 nav a[aria-current]::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: 2px;
   width: 18px;
   height: 2px;
   background: currentColor;
 }
-.github { padding: 0 19px; border: 1px solid #bfc4bd; border-radius: 30px }
+.github { margin-left: clamp(28px, 3.3vw, 52px); gap: 6px }
+.github::before { content: ""; height: 16px; width: 1px; margin-right: 26px; background: #c4d6cd }
 
 /* Cover */
-.hero { position: relative; isolation: isolate; background: #faf5ef }
-figure { position: absolute; z-index: -1; inset: 0 0 0 36%; overflow: hidden }
-figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 44% 35%;
-  mask-image: linear-gradient(to right, transparent, black 25%);
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--paper), #eff9f3);
 }
-img { display: block }
-figcaption {
+.landscape {
   position: absolute;
+  z-index: -1;
+  right: 0;
   bottom: 0;
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  padding: 78px 4vw 30px;
+  width: min(72%, 1120px);
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+.intro { padding-block: clamp(74px, 7vw, 112px) clamp(82px, 7.8vw, 124px) }
+h1 { font-size: clamp(40px, 3.9vw, 64px); line-height: 1.32; letter-spacing: .03em }
+h1 span {
+  display: block;
+  margin: .15em 0 0 -.03em;
+  font: italic 500 clamp(72px, 7.8vw, 126px)/1 var(--display);
+  letter-spacing: -.038em;
+  color: var(--teal);
+}
+.lead { margin: 8px 0 32px; font-size: clamp(16px, 1.2vw, 18px); letter-spacing: .025em }
+.actions { gap: 28px; flex-wrap: wrap }
+.primary {
+  background: var(--teal);
   color: white;
-  font: 13px Georgia, "Songti SC", SimSun, serif;
-  letter-spacing: .12em;
-  background: linear-gradient(transparent, #15202dbc);
-  mask-image: linear-gradient(to right, transparent 20%, black 40%);
+  border-radius: 32px;
+  min-height: 48px;
+  gap: 20px;
+  padding: 0 24px;
 }
-figcaption i { width: 36px; height: 1px; background: #ffffffb0 }
-.intro { padding-block: clamp(62px, 5.6vw, 100px) }
-.label {
-  color: var(--sage);
-  font-size: 11px;
-  font-weight: bold;
-  line-height: 1.5;
-  text-transform: uppercase;
-  letter-spacing: .22em;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.label::before { content: ""; width: 36px; height: 1px; background: currentColor }
-h1 { margin: 24px 0; font-size: clamp(58px, 5.65vw, 96px); line-height: 1.24; letter-spacing: .035em }
-h1 span, strong, .link { color: var(--sage) }
-.lead { font-size: clamp(16px, 1.2vw, 19px); line-height: 1.95; letter-spacing: .02em }
-strong { font: bold 1.12em Georgia, serif }
-.actions { gap: 32px; flex-wrap: wrap }
-.hero .actions { margin-top: 32px }
-.primary { background: #39574c; color: white; border-radius: 50px; min-height: 50px; gap: 22px; padding: 0 26px }
-.link { font-weight: 600 }
+.link { color: var(--teal); font-weight: 600 }
 
 /* Projects and profile */
 .projects { padding-top: clamp(44px, 4vw, 72px) }
 h2 { display: flex; align-items: baseline; gap: 16px; font-size: clamp(32px, 2.7vw, 44px) }
-em { color: var(--sage); font: italic 20px Georgia, serif; letter-spacing: .01em }
+em { color: var(--teal); font: italic 500 20px var(--display) }
 .projects h2 { margin-bottom: 32px }
 article {
   display: grid;
-  grid-template-columns: minmax(258px, 27%) 1fr auto;
+  grid-template-columns: var(--name-column) 1fr auto;
   align-items: center;
-  gap: 4%;
-  padding: 40px 0;
+  gap: var(--column-gap);
+  padding: 32px 0;
   border-top: 1px solid var(--line);
 }
 .app { gap: 16px }
 .app img { border-radius: 14px }
-article + article img { background: #f1ede7; padding: 5px }
+article + article img { background: #e3f2ea; padding: 5px }
 h3 { font-size: 26px }
 small { color: var(--body); letter-spacing: .02em }
 article p { text-wrap: balance }
-article .actions { gap: 24px; min-width: 216px }
+article .actions { gap: 24px; min-width: 232px }
 .actions button {
   border: 0;
   background: transparent;
@@ -153,7 +146,7 @@ article .actions { gap: 24px; min-width: 216px }
   font: inherit;
   cursor: pointer;
 }
-.actions button:hover { color: var(--sage) }
+.actions button:hover { color: var(--teal) }
 #install-guide {
   width: min(88%, 420px);
   padding: 28px 28px 16px;
@@ -165,24 +158,23 @@ article .actions { gap: 24px; min-width: 216px }
 }
 #install-guide::backdrop { background: #14251e52 }
 #install-guide p { margin: 12px 0; text-wrap: pretty }
-#install-guide button { min-width: 44px; color: var(--sage); font-weight: bold }
+#install-guide button { min-width: 44px; color: var(--teal); font-weight: bold }
 @supports not selector(:popover-open) {
   #install-guide, .actions button { display: none }
 }
-.about {
+.about, #contact .wrap {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: center;
-  border-top: 1px solid var(--line);
+  grid-template-columns: var(--name-column) 1fr;
+  column-gap: var(--column-gap);
+  align-items: baseline;
   padding-block: var(--space);
 }
-.about img { width: 100%; height: auto; border-radius: 12px }
-.about > div { padding-left: 9% }
-.about p { margin: 16px 0 }
-#contact { background: #e7eee7; padding-block: var(--space) }
-#contact a { font: 400 clamp(22px, 3.3vw, 54px) Georgia, serif; letter-spacing: -.04em }
-#contact svg { width: .85em; height: .85em }
+.about { border-top: 1px solid var(--line) }
+.about p { max-width: 38em }
+.about p + p { margin-top: 1em }
+#contact { background: #e4f4ec }
+#contact a { justify-self: start; font: 400 clamp(22px, 3.25vw, 52px) Georgia, serif; letter-spacing: -.045em; color: var(--teal) }
+#contact svg { width: .8em; height: .8em }
 footer { padding-block: 26px; font-size: 13px; color: var(--body) }
 .back {
   position: fixed;
@@ -195,21 +187,25 @@ footer { padding-block: 26px; font-size: 13px; color: var(--body) }
   border: 1px solid var(--line);
 }
 @media (hover:hover) {
-  a:hover { color: #637e68 }
-  .primary:hover, .github:hover, .back:hover { color: white; background: #243c34; border-color: #243c34 }
+  a:hover { color: #008a78 }
+  .primary:hover, .back:hover { color: white; background: #084b42; border-color: #084b42 }
   a:hover .ne { translate: 2px -2px }
   a:hover .down { translate: 0 2px }
 }
+@media (min-width: 2160px) {
+  .landscape {
+    right: calc(50% - 1080px);
+    mask-image: linear-gradient(90deg, transparent, #000 40% 76%, transparent);
+  }
+}
 @media (max-width: 1100px) {
-  article { grid-template-columns: minmax(258px,30%) 1fr auto; gap: 3%; padding: 24px 0 }
-  article .actions { flex-direction: column; align-items: start; gap: 0; min-width: 108px }
+  :root { --name-column: max(258px, 30%); --column-gap: 3% }
+  article { padding: 24px 0 }
+  article .actions { flex-direction: column; align-items: start; gap: 0; min-width: 116px }
 }
 @media (max-width: 1000px) {
   .wrap { width: 89% }
-  figure { left: 40% }
-  .about { gap: 16px }
-  .about > div { padding-left: 4% }
-  .about img { height: 100%; object-fit: cover }
+  .landscape { width: 84%; right: -9%; mask-image: linear-gradient(90deg, transparent 4%, #000 46%) }
   .back { right: 12px }
 }
 @media (max-width: 760px) {
@@ -217,7 +213,8 @@ footer { padding-block: 26px; font-size: 13px; color: var(--body) }
   .wrap { width: 88% }
   .bar { flex-wrap: wrap }
   .brand { font-size: 22px }
-  .brand span { width: 34px; height: 34px }
+  .brand img { width: 30px; height: 30px }
+  .github::before { display: none }
   .github { font-size: 13px; margin-left: auto; border: none; padding: 0; gap: 5px }
   nav { position: static; transform: none; order: 3; width: 100%; justify-content: space-between; gap: 0 }
   .enhanced .toggle {
@@ -254,16 +251,10 @@ footer { padding-block: 26px; font-size: 13px; color: var(--body) }
   .backdrop { bottom: 0; background: #14251e52; z-index: 4; transform: none }
   .open nav,.open .backdrop { opacity: 1; visibility: visible; transform: none }
   body.open { overflow: hidden }
-  .hero { display: flex; flex-direction: column }
-  figure { position: relative; inset: auto; height: clamp(235px, 69vw, 355px) }
-  figure img { mask-image: linear-gradient(black 66%, transparent); object-position: 45% 32% }
-  figcaption { display: none }
-  .intro { padding-block: 8px 44px }
-  .label { font-size: 10px }
-  h1 { font-size: clamp(44px, 12.5vw, 62px); margin: 14px 0 18px }
-  .lead { font-size: 15px; letter-spacing: 0 }
-  .hero .actions { margin-top: 24px }
-  .actions { gap: 20px }
+  .intro { padding-block: 58px 84px }
+  h1 { font-size: 38px }
+  h1 span { font-size: 68px; margin-top: .18em }
+  .lead { font-size: 16px; letter-spacing: 0; margin: 8px 0 24px; text-wrap: balance }
   .primary { min-height: 46px; padding: 0 22px }
   h2 { font-size: 29px; gap: 14px }
   em { font-size: 17px }
@@ -271,13 +262,16 @@ footer { padding-block: 26px; font-size: 13px; color: var(--body) }
   article { display: block }
   article p { margin: 16px 0 8px; text-wrap: pretty }
   article .actions { flex-direction: row; gap: 24px }
-  .about { grid-template-columns: 1fr }
-  .about img { height: auto }
-  .about > div { padding: 10px 0 0 }
-  #contact .wrap { align-items: start; flex-direction: column; gap: 12px }
+  .about, #contact .wrap { grid-template-columns: 1fr; gap: 20px }
   #contact a { font-size: min(7.9vw, 36px) }
   .back { bottom: 12px }
   html:not(.enhanced) { --header: 110px }
+}
+@media (max-width: 540px) {
+  .landscape { width: 106%; right: -3%; mask-image: linear-gradient(90deg, transparent, black 32%) }
+  .intro { padding-block: 52px calc(45vw + 12px) }
+  h1 { font-size: clamp(34px, 8vw, 38px) }
+  h1 span { font-size: clamp(54px, 15.5vw, 68px) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
